@@ -4,15 +4,8 @@ This page contains the core conceptual and design elements of the project. The s
 
 ## 1. Team Logo
 
-Give your team an identity by designing a logo that represents your group. Place the team logo in this section (it does not need to be directly related to the project itself).
 
-**COMMUNICATE TEAM PRESENCE**
-
-Great project teams have a distinct personality. People look forward to meetings with them, because they know that they will see a well-prepared performance that makes everyone feel confident in the team’s work. The documentation they produce is crisp, accurate, and consistent. The team speaks with one voice.
-
-There is a simple marketing strategy that helps teams communicate as one: create a brand. When starting a project, choose a name for it, ideally something creative or unexpected. Spend some time designing a distinctive logo and use it consistently in documentation and presentations. It may seem trivial, but it provides the team with a recognizable identity and gives others something memorable to associate with the work.
-
-*Insert team logo here.*
+<img width="527" height="521" alt="image (4)" src="https://github.com/user-attachments/assets/3efeb443-106a-41d4-a474-14539fbe45f3" />
 
 ---
 
