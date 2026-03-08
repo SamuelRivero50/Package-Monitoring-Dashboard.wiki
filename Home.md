@@ -1,5 +1,13 @@
 # Package Monitoring Dashboard – Project Wiki
 
+# Team Members
+
+* ## Juan Andrés Young Hoyos 
+* ## Samuel Enrique Rivero Urribarrí 
+* ## David Hernández Herrera 
+
+---
+
 ## Project Overview
 
 This repository contains the development of the **Package Monitoring Dashboard**, a web application built with Vue 3 and TypeScript. The system is intended to provide a structured interface for monitoring and managing package information, while following modern frontend architecture and collaborative development practices.
@@ -10,14 +18,6 @@ The project emphasizes:
 * Clear separation of concerns between views, components, and state
 * Consistent routing and state management
 * Maintainable and team-oriented development workflow
-
----
-
-## Team Members
-
-* Juan Andrés Young Hoyos 
-* Samuel Enrique Rivero Urribarrí 
-* David Hernández Herrera 
 
 ---
 
