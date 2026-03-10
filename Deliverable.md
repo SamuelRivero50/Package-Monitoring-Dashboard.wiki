@@ -39,12 +39,8 @@ The diagram should identify:
 ---
 
 ## 4. Architecture Diagram
+<img width="1511" height="1081" alt="arquitectura-packtracker drawio (1)" src="https://github.com/user-attachments/assets/98b5c60f-65ad-4aff-827d-c398fd6d1760" />
 
-Develop the architecture diagram of the Front-end SPA. Focus on:
 
-* The relationship between client and server
-* The layers composing the frontend architecture
-* Interaction between views, components, stores, services, and API
 
-The diagram should clearly illustrate how the system is structured from a frontend perspective.
 ---
