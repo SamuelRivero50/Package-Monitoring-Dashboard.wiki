@@ -1,5 +1,3 @@
-# PackTracker Programming Rules
-
 This document defines the mandatory technical rules for the Vue.js project. Unlike the Coding Style Guide, which defines how code should be written, this page defines architectural and functional constraints that must not be violated.
 
 Any commit or pull request that breaks these rules may be rejected or reverted.
