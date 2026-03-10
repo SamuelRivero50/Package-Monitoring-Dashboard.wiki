@@ -1,5 +1,3 @@
-# PackTracker Coding Style Guide
-
 This document defines the coding standards for the Vue.js project. It is divided into two sections: permanent project standards and requirements specific to the current academic deliverable. All contributors must follow both when applicable.
 
 ---
