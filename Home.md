@@ -25,6 +25,7 @@ Use the links below to access the different sections of the documentation:
 * [[Deliverable]]
 * [[Coding Style Guide]]
 * [[Programming Rules]]
+* [[Screenshots]]
 
 ---
 
