@@ -47,7 +47,4 @@ Develop the architecture diagram of the Front-end SPA. Focus on:
 * Interaction between views, components, stores, services, and API
 
 The diagram should clearly illustrate how the system is structured from a frontend perspective.
-
-*Insert architecture diagram here.*
-
 ---
