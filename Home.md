@@ -1,10 +1,10 @@
 # Package Monitoring Dashboard – Project Wiki
 
-# Team Members
+## Team Members
 
-* ## Juan Andrés Young Hoyos 
-* ## Samuel Enrique Rivero Urribarrí 
-* ## David Hernández Herrera 
+* Juan Andrés Young Hoyos 
+* Samuel Enrique Rivero Urribarrí 
+* David Hernández Herrera 
 
 ---
 
