@@ -34,7 +34,7 @@ The diagram should identify:
 * Relationships between entities
 * Relevant domain constraints
 
-*Insert class diagram here.*
+![Diagrama de Clases](https://github.com/user-attachments/assets/91bcd61b-c940-499a-bce8-cddbe7514fd9)
 
 ---
 
