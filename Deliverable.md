@@ -24,7 +24,8 @@ The real value of this project lies not in the problem it solves but in how it's
 ## 3. Class Diagram
 
 ### New version
-<img width="800" height="1495" alt="Package Status Update Flow-2026-03-16-024157" src="https://github.com/user-attachments/assets/d9fbb7b2-a182-4bda-af8a-906c311145de" />
+
+<img width="800" height="1495" alt="Package Status Update Flow-2026-03-16-173205" src="https://github.com/user-attachments/assets/18674cdf-6b7d-4a94-bdaf-08eec524667d" />
 
 
 ### Old version
