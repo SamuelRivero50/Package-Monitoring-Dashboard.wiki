@@ -27,11 +27,6 @@ The real value of this project lies not in the problem it solves but in how it's
 
 <img width="800" height="1495" alt="Package Status Update Flow-2026-03-16-173205" src="https://github.com/user-attachments/assets/18674cdf-6b7d-4a94-bdaf-08eec524667d" />
 
-
-### Old version
-
-![Diagrama de Clases](https://github.com/user-attachments/assets/68a6e9f2-3285-4028-8413-70b3aa0ff987)
-
 ---
 
 ## 4. Architecture Diagram
@@ -39,8 +34,6 @@ The real value of this project lies not in the problem it solves but in how it's
 ### New version
 <img width="1392" height="826" alt="image" src="https://github.com/user-attachments/assets/3030d804-a694-4be8-b5a1-d1b1c338b7e2" />
 
-### Old version
-<img width="1467" height="833" alt="pack drawio (1)" src="https://github.com/user-attachments/assets/7da7ef86-20e0-4740-85ed-94e5e913567d" />
 
 
 
