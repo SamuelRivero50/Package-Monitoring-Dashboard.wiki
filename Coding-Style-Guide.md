@@ -26,17 +26,7 @@ The architecture must remain modular and layered.
 
 ## 3. Project Structure
 
-| Layer | Location | Responsibility |
-|-------|----------|----------------|
-| Views | `src/views/` | Application pages (`*View.vue`) |
-| Components | `src/components/` | Reusable UI units |
-| Stores | `src/stores/` | Global state (Pinia) |
-| Services | `src/services/` | Data access logic |
-| Interfaces | `src/interfaces/` | Domain entities from class diagram |
-| Types | `src/types/` | Auxiliary types not in diagram |
-| DTOs | `src/dtos/` | Data transfer objects |
-| Infrastructure | `src/infrastructure/` | Persistence utilities |
-| Data | `src/data/` | Seed data and initialization |
+----------------
 
 Business logic must not be embedded inside components.
 
@@ -70,14 +60,7 @@ Pinia stores must:
 
 ## 8. File Header
 
-Every source file must include:
-
-```
-/**
- * @author Full Name
- * @description Brief description of the file purpose
- */
-```
+Every source file must include @author
 
 ## 9. Commits
 
