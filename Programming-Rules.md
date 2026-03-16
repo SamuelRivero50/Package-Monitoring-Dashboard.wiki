@@ -2,102 +2,114 @@ This document defines the mandatory technical rules for the Vue.js project. Unli
 
 Any commit or pull request that breaks these rules may be rejected or reverted.
 
----
+# Project Guidelines
 
-## 1. Routing Rules
+## Type Safety
+- Strict typing: All methods, functions, and variables must define their types. Implicit `any` is prohibited.
+- Single File Components (SFC): Every view must be defined as an SFC with `.vue` extension.
+- Import organization: Group imports using explicit comments to separate them. Use `// external imports` first (Vue, Pinia, vue-router) and then `// internal imports` using the `@/` alias for the `src/` folder.
 
-- Every route must be associated with a view component.
-- All views must be implemented as Vue Single File Components.
-- Route guards must be used to restrict administrator-only pages.
-- Navigation logic must not be implemented directly in components when it belongs in the router configuration.
-- Use lazy loading for dashboard-area routes: `component: () => import('../views/XView.vue')`.
+## Views (Pages)
+- Location: Must be placed in the `src/views/` folder.
+- File naming: Use PascalCase always ending with the `View` suffix (e.g., `HomeView.vue`, `PackagesIndexView.vue`, `PackagesCreateView.vue`).
+- Minimal logic: Views should not mutate data directly. All data operations and queries must be done through services.
+- State management: Use local reactive variables with `ref` and `watch` to handle filters or visual states in the interface.
 
----
+## Stores (Pinia)
+- Location and file naming: Store files go in `src/stores/` and should be written in lowercase combining the entity with `store` (e.g., `packagestore.ts`, `userstore.ts`).
+- Composition API style: Use the Setup Store syntax returning only what's necessary.
 
-## 2. View Rules
+Example:
 
-- Views represent pages only.
-- Views must not contain business logic.
-- Views must compose reusable components rather than implement UI logic themselves.
-- Each view must correspond to a functional page of the system.
-- Naming: `*View.vue` (e.g. `PackagesView.vue`).
+```ts
+// external imports
+import { defineStore } from 'pinia';
+import { ref } from 'vue';
 
----
+// internal imports
+import type { PackageInterface } from '@/interfaces/PackageInterface';
 
-## 3. Component Rules
+export const usePackageStore = defineStore('package', () => {
+  const packages = ref<PackageInterface[]>([]);
+  return { packages };
+});
+```
 
-- Components must not access LocalStorage directly.
-- Components must not perform data persistence logic.
-- Components must communicate through props and emitted events.
-- Components must remain reusable and independent of specific views.
-- Reusable components (table, chart, selector) must be generic and configurable.
+## Interfaces
+- Location and naming: One file per entity in `src/interfaces/`. Use PascalCase with the `Interface` suffix (e.g., `PackageInterface.ts`).
+- Property naming: Always use `camelCase` for attributes.
 
----
+Example:
 
-## 4. Store Rules
+```ts
+export interface PackageInterface {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  weight: number;
+}
+```
 
-- Stores are responsible for global application state.
-- Authentication state must be handled exclusively by a store.
-- Only stores or services may interact with LocalStorage (via infrastructure layer).
-- Stores must not contain UI rendering logic.
-- Stores represent a clear domain; separate state, getters, and actions logically.
+## DTOs (Data Transfer Objects)
+- Location and naming: Located in `src/dtos/` with the appropriate prefix followed by the `DTO` suffix (e.g., `CreatePackageDTO.ts`).
+- Derivation: Created using TypeScript utility types like `Omit`, inheriting from base interfaces.
 
----
+Example:
 
-## 5. Service Rules
+```ts
+// internal imports
+import type { PackageInterface } from '@/interfaces/PackageInterface';
 
-- Services handle data persistence and retrieval.
-- All access to LocalStorage must be centralized in services (using `src/infrastructure/storage`).
-- Services must abstract data access from the rest of the system.
-- Views and components must not manipulate storage directly.
-- One class per domain entity with static methods (e.g. `PackageService`, `WarehouseService`).
+export type CreatePackageDTO = Omit<PackageInterface, 'id'>;
+```
 
----
+## Router
+- Location: Defined in `src/router/index.ts`.
+- Route names: Every route must have a name.
+- Nested routes: Use "dot notation" for routes of the same entity (e.g., `packages`, `packages.create`).
+- Meta info: Mandatorily assign the `title` metadata for each view.
 
-## 6. Domain Model Rules
+Example:
 
-- All domain entities defined in the class diagram must be implemented as interfaces in `src/interfaces/`.
-- Models must be typed using TypeScript interfaces.
-- Domain logic must not be implemented inside components.
-- Classes from the diagram: User, Warehouse, Package, PackageLog. Auxiliary types (Carrier, Dashboard) live in `src/types/`.
+```ts
+{ path: '/packages', name: 'packages', component: PackagesIndexView, meta: { title: 'Packages' } },
+{ path: '/packages/create', name: 'packages.create', component: PackagesCreateView, meta: { title: 'Create Package' } }
+```
 
----
+## Services
+- Design: Services are defined in `src/services/` as classes with static methods. They are not instantiated but called globally (e.g., `PackageService.getPackages()`).
+- Read operations: Methods return direct types (e.g., `PackageInterface[]`) by reading the store state (`usePackageStore().packages`).
+- Create/Mutate operations: Receive the DTO (not the full entity), handle business logic (like generating IDs in local projects), and insert into the store.
 
-## 7. CRUD Rules
+Example:
 
-- At least two domain entities must implement full CRUD operations (Create, Read, Update, Delete).
-- CRUD logic must be handled in stores or services.
-- Components may trigger CRUD actions but must not implement them.
-- Data must be persisted in LocalStorage.
+```ts
+// internal imports
+import type { PackageInterface } from '@/interfaces/PackageInterface';
+import { usePackageStore } from '@/stores/packagestore';
+import type { CreatePackageDTO } from '@/dtos/CreatePackageDTO';
 
----
+export class PackageService {
+  static getPackages(): PackageInterface[] {
+    return usePackageStore().packages;
+  }
 
-## 8. Authentication and Authorization Rules
+  static createPackage(pkg: CreatePackageDTO): void {
+    const id = usePackageStore().packages.length + 1;
+    usePackageStore().packages.push({ id, ...pkg });
+  }
+}
+```
 
-- Authentication state must persist between reloads (token and user in LocalStorage).
-- Admin-only routes must be protected using router guards.
-- Role validation must be handled through the authentication store.
+## Utils
+- Design: Utilities are pure functions exported individually (`export function name()`). Do not use static classes.
+- Location: In `src/utils/` (e.g., `formatters.ts`).
+- Golden rule: Pure input → predictable output. Calling stores or services inside utils is prohibited.
 
----
+Example:
 
-## 9. Data Initialization Rules
-
-- The application must generate initial fake data on first load.
-- Data initialization must be handled in `src/data/seed.ts`.
-- Components must not generate mock data.
-
----
-
-## 10. Environment Configuration Rules
-
-- All environment variables must be defined in `.env` files.
-- Use `import.meta.env.VITE_*` for Vite env vars.
-- Hardcoded configuration values are not allowed.
-- Never commit `.env`; it is in `.gitignore`.
-
----
-
-## 11. Code Ownership Rules
-
-- Each file must include author information at the top (`@author`, `@description`).
-- Commits that violate these rules or the Coding Style Guide may be reverted.
+```ts
+export function formatToCOP(price: number): string { ... }
+export function formatDate(iso?: string | Date): string { ... }
+```
