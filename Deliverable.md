@@ -5,7 +5,7 @@ This page contains the core conceptual and design elements of the project. The s
 ## 1. Team Logo
 
 
-<img width="527" height="521" alt="image (4)" src="https://github.com/user-attachments/assets/3efeb443-106a-41d4-a474-14539fbe45f3" />
+<img width="400" height="400" alt="image (4)" src="https://github.com/user-attachments/assets/3efeb443-106a-41d4-a474-14539fbe45f3" />
 
 ---
 
@@ -24,7 +24,7 @@ The real value of this project lies not in the problem it solves but in how it's
 ## 3. Class Diagram
 
 ### New version
-<img width="2481" height="4495" alt="Package Status Update Flow-2026-03-16-024157" src="https://github.com/user-attachments/assets/d9fbb7b2-a182-4bda-af8a-906c311145de" />
+<img width="800" height="1495" alt="Package Status Update Flow-2026-03-16-024157" src="https://github.com/user-attachments/assets/d9fbb7b2-a182-4bda-af8a-906c311145de" />
 
 
 ### Old version
