@@ -25,22 +25,16 @@ This page contains the core conceptual and design elements of the project. The s
 
 ## 3. Class Diagram
 
-Develop the class diagram for the project. This diagram should focus on the **domain of the application**, emphasizing the business models rather than technical components.
-
-The diagram should identify:
-
-* Core entities of the system
-* Their attributes
-* Relationships between entities
-* Relevant domain constraints
 
 ![Diagrama de Clases](https://github.com/user-attachments/assets/68a6e9f2-3285-4028-8413-70b3aa0ff987)
 
 ---
 
 ## 4. Architecture Diagram
-<img width="1511" height="1081" alt="arquitectura-packtracker drawio (1)" src="https://github.com/user-attachments/assets/98b5c60f-65ad-4aff-827d-c398fd6d1760" />
 
+
+
+<img width="1467" height="833" alt="pack drawio (1)" src="https://github.com/user-attachments/assets/7da7ef86-20e0-4740-85ed-94e5e913567d" />
 
 
 ---
