@@ -9,17 +9,15 @@ This page contains the core conceptual and design elements of the project. The s
 
 ---
 
-## 2. Final Verbal Model
- PackTrack es una aplicación web para gestionar paquetes, bodegas, transportistas y usuarios dentro de una organización. La idea es tener todo en un solo lugar: ver en qué estado están los
-  envíos, qué bodega tiene capacidad, qué transportistas están activos y quién tiene acceso al sistema.
+## 2. PackTrack - Final Verbal Model
 
-  El alcance es claro: cuatro módulos principales, un dashboard con métricas, autenticación con roles y datos almacenados en el navegador vía localStorage. Sin backend, sin servidor — todo
-  corre en el cliente.
+PackTrack is a web application for managing packages, warehouses, carriers, and users within an organization. The idea is to have everything in one place: track shipment status, monitor warehouse capacity, view active carriers, and control system access.
 
-  Los actores son básicamente dos: el administrador, que puede hacer todo, y el resto de usuarios (operadores, managers, viewers) que tienen acceso según su rol.
+The scope is clear: four main modules, a dashboard with metrics, role-based authentication, and data stored in the browser via localStorage. No backend, no server — everything runs on the client.
 
-  El valor real del proyecto no está en el problema que resuelve sino en cómo está construido. La arquitectura sigue el patrón MVVM, los componentes son reutilizables, el tipado es estricto
-  con TypeScript y hay guardias de ruta que protegen las páginas según autenticación y rol. Es un proyecto pequeño, pero hecho como si no lo fuera.
+There are two primary actors: the administrator, who has full access, and other users (operators, managers, viewers) who have role-based permissions.
+
+The real value of this project lies not in the problem it solves but in how it's built. The architecture follows the MVVM pattern, components are reusable, TypeScript provides strict typing, and route guards protect pages based on authentication and roles. It's a small project, but built as if it weren't.
 
 ---
 
