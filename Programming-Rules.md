@@ -7,7 +7,7 @@ Any commit or pull request that breaks these rules may be rejected or reverted.
 ## Type Safety
 - Strict typing: All methods, functions, and variables must define their types. Implicit `any` is prohibited.
 - Single File Components (SFC): Every view must be defined as an SFC with `.vue` extension.
-- Import organization: Group imports using explicit comments to separate them. Use `// external imports` first (Vue, Pinia, vue-router) and then `// internal imports` using the `@/` alias for the `src/` folder.
+- Import organization: Group imports using explicit comments to separate them. Use `// external imports` first (Vue, Pinia, vue-router) and then `// internal imports`.
 
 ## Views (Pages)
 - Location: Must be placed in the `src/views/` folder.
@@ -52,7 +52,7 @@ export interface PackageInterface {
 ```
 
 ## DTOs (Data Transfer Objects)
-- Location and naming: Located in `src/dtos/` with the appropriate prefix followed by the `DTO` suffix (e.g., `CreatePackageDTO.ts`).
+- Location and naming: Located in `src/dtos/`. Use PascalCase with the with the `DTO` suffix (e.g., `CreatePackageDTO.ts`).
 - Derivation: Created using TypeScript utility types like `Omit`, inheriting from base interfaces.
 
 Example:
@@ -104,7 +104,8 @@ export class PackageService {
 
 ## Utils
 - Design: Utilities are pure functions exported individually (`export function name()`). Do not use static classes.
-- Location: In `src/utils/` (e.g., `formatters.ts`).
+- Location: In `src/utils/`(e.g., `formatters.ts`).
+- Naming: Use camelCase
 - Golden rule: Pure input → predictable output. Calling stores or services inside utils is prohibited.
 
 Example:
