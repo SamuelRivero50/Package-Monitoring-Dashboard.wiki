@@ -15,7 +15,7 @@ Any commit or pull request that breaks these rules may be rejected or reverted.
 - Minimal logic: Views should not mutate data directly. All data operations and queries must be done through services.
 - State management: Use local reactive variables with `ref` and `watch` to handle filters or visual states in the interface.
 
-## Stores (Pinia)
+## Stores
 - Location and file naming: Store files go in `src/stores/` and should be written in lowercase combining the entity with `store` (e.g., `packagestore.ts`, `userstore.ts`).
 - Composition API style: Use the Setup Store syntax returning only what's necessary.
 
