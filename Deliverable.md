@@ -27,5 +27,6 @@ PackTrack is a web application for managing packages, warehouses, carriers, and 
 
 ### New version
 
-![PackTrack Architecture Diagram](https://github.com/user-attachments/assets/f9f89d63-c951-4a95-8b90-300318ecadf5)
+<img width="1424" height="812" alt="pack drawio (4)" src="https://github.com/user-attachments/assets/ad77fda8-8774-4e7c-99bd-d3cccac89e7c" />
+
 ---
