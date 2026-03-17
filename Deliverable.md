@@ -32,9 +32,7 @@ The real value of this project lies not in the problem it solves but in how it's
 ## 4. Architecture Diagram
 
 ### New version
-<img width="1392" height="826" alt="image" src="https://github.com/user-attachments/assets/3030d804-a694-4be8-b5a1-d1b1c338b7e2" />
-
-
+<img width="1487" height="856" alt="pack drawio (3)" src="https://github.com/user-attachments/assets/fd803f1a-e23c-490e-be46-3a03c33f9f43" />
 
 
 ---
