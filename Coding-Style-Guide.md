@@ -31,24 +31,6 @@ Runs `oxlint` first, then `eslint` in sequence.
 
 ---
 
-## Import Organization
-
-```ts
-// external imports
-import { computed, ref } from "vue"
-import { useRouter } from "vue-router"
-
-// internal imports
-import { PackageService } from "@/services/PackageService"
-import type { PackageInterface } from "@/interfaces/PackageInterface"
-```
-
-- `// external imports` — npm packages only (no `./` or `@/`)
-- `// internal imports` — local paths (`@/` or `./`) only
-- Alphabetical order within each block by identifier name
-
----
-
 ## Before Every Commit
 
 ```bash
