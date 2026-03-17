@@ -66,7 +66,7 @@ Every source file must include @author
 
 - Small and focused
 - Written in English
-- Use Conventional Commits: `type(scope): subject` (e.g. `feat(packages): add warehouse filter`)
+- Use Conventional Commits: `type(scope): subject` (e.g. `feat(packages): add warehouse filter`), `feat: commit text`, `refactor: commit text`
 
 ---
 
