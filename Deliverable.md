@@ -13,12 +13,6 @@ This page contains the core conceptual and design elements of the project. The s
 
 PackTrack is a web application for managing packages, warehouses, carriers, and users within an organization. The idea is to have everything in one place: track shipment status, monitor warehouse capacity, view active carriers, and control system access.
 
-The scope is clear: four main modules, a dashboard with metrics, role-based authentication, and data stored in the browser via localStorage. No backend, no server — everything runs on the client.
-
-There are two primary actors: the administrator, who has full access, and other users (operators, managers, viewers) who have role-based permissions.
-
-The real value of this project lies not in the problem it solves but in how it's built. The architecture follows the MVVM pattern, components are reusable, TypeScript provides strict typing, and route guards protect pages based on authentication and roles. It's a small project, but built as if it weren't.
-
 ---
 
 ## 3. Class Diagram
