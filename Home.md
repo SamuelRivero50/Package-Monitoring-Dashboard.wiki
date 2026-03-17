@@ -30,5 +30,3 @@ Use the links below to access the different sections of the documentation:
 This wiki serves as the central reference for project documentation, development standards, and collaboration guidelines.
 
 All contributors are expected to review the coding style guide and programming rules before submitting commits or pull requests. Contributions that do not follow the defined standards may be rejected or reverted.
-
----
