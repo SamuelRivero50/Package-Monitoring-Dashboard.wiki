@@ -1,110 +1,59 @@
-This document defines the coding standards for the Vue.js project. It is divided into two sections: permanent project standards and requirements specific to the current academic deliverable. All contributors must follow both when applicable.
+# Programming Style Guide
+
+This document defines the formatting and code quality standards for the PackTrack frontend. All contributors must follow these rules before every commit.
 
 ---
 
-# Part I – Permanent Project Standards
+## Tools
 
-These standards apply throughout the entire lifecycle of the system.
+- **Formatter** — automatically formats indentation, quotes, semicolons, and line length.
+- **ESLint** — catches errors, bad practices, and incorrect typing.
 
-## 1. General Principles
-
-- DRY (Don't Repeat Yourself)
-- ETC (Easier to Change)
-- Clean Code practices
-- Separation of concerns
-- Predictable architecture
-
-Code must prioritize readability, maintainability, and scalability.
-
-## 2. Technologies
-
-- Vue.js 3 with TypeScript
-- Pinia for global state management
-- Vue Router for navigation
-
-The architecture must remain modular and layered.
-
-## 3. Project Structure
-
-----------------
-
-Business logic must not be embedded inside components.
-
-## 4. Naming Conventions
-
-- Components and views: PascalCase (`PackagesView.vue`, `AppSidebar.vue`)
-- Stores, services, utilities: camelCase
-- Folder names: lowercase
-
-## 5. TypeScript Standards
-
-- All functions must declare parameter and return types
-- Domain entities must use interfaces
-- Avoid `any`; use `unknown` when the type is truly unknown
-
-## 6. Vue Component Design
-
-- Use `<script setup>` and Composition API (no Options API)
-- Single responsibility; reusable where possible
-- Communicate via props and events
-- Define props with `defineProps<Props>()` and emits with `defineEmits<Emits>()`
-- Use Pinia stores for shared state; `ref`/`reactive` only for local state
-
-## 7. State Management
-
-Pinia stores must:
-
-- Represent a clear domain
-- Separate state, getters, and actions logically
-- Avoid UI-specific logic
-
-## 8. File Header
-
-Every source file must include @author
-
-## 9. Commits
-
-- Small and focused
-- Written in English
-- Use Conventional Commits: `type(scope): subject` (e.g. `feat(packages): add warehouse filter`), `feat: commit text`, `refactor: commit text`
+Both are pre-configured in the project root.
 
 ---
 
-# Part II – Requirements for the Current Deliverable
+## Formatter
 
-These rules apply specifically to the current academic submission.
+```bash
+npm run format
+```
 
-## 1. Data Layer
+---
 
-- **Database**: LocalStorage. No backend API for this deliverable.
-- **Seed data**: Create fictional data on first application load.
-- Centralize access through services; avoid direct LocalStorage access in components.
+## ESLint
 
-## 2. Pages
+```bash
+npm run lint
+```
 
-- **7–9 pages** total: Home, Login, and at least five system pages (Dashboard, Packages, Warehouses, Carriers, Users, Settings).
-- **2+ admin-only pages**: Protect with route guards; check user role.
+Runs `oxlint` first, then `eslint` in sequence.
 
-## 3. Visualization
+---
 
-- **Chart.js** is required.
-- At least one additional visualization library (Leaflet, D3, etc.).
-- At least two pages must include: dropdown selectors, table format, and Chart.js charts.
-- Create reusable components for table, chart, and selector.
+## Import Organization
 
-## 4. CRUDs
+```ts
+// external imports
+import { computed, ref } from "vue"
+import { useRouter } from "vue-router"
 
-- **2 full CRUDs** for 2 classes from the class diagram. All operations: Create, Read, Update, Delete.
-- Data persisted in LocalStorage.
-- Services and views must support all four operations.
+// internal imports
+import { PackageService } from "@/services/PackageService"
+import type { PackageInterface } from "@/interfaces/PackageInterface"
+```
 
-## 5. Domain Model
+- `// external imports` — npm packages only (no `./` or `@/`)
+- `// internal imports` — local paths (`@/` or `./`) only
+- Alphabetical order within each block by identifier name
 
-- All 4 classes from the class diagram (User, Warehouse, Package, PackageLog) must be implemented as interfaces in `src/interfaces/`.
-- Carrier and Dashboard are not in the diagram; they live in `src/types/`.
+---
 
-## 6. Documentation
+## Before Every Commit
 
-- **README.md**: How to run the application, main route to invoke, setup instructions.
-- Updated wiki documentation.
-- Screenshots of key sections of the application.
+```bash
+npm run format
+npm run lint
+```
+
+Code that does not pass both must be corrected before pushing.
