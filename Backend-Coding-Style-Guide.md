@@ -2,36 +2,16 @@
 
 ## Tools
 
-The backend uses two main tools to enforce code quality and consistency:
+The backend uses two tools to enforce code quality and consistency:
 
 ### Formatter
 
-The formatter is responsible for automatically structuring the code. It ensures a consistent style across the entire backend without manual effort.
-
-It handles:
-
-- Indentation (spaces/tabs)
-- Quote style (single vs double quotes)
-- Semicolons
-- Line length and wrapping
-- Spacing between elements
-
-This removes subjective style decisions and avoids formatting conflicts between contributors.
+Automatically structures the code (indentation, quote style, semicolons, line length, spacing) so the team avoids manual style decisions and formatting conflicts.
 
 ### ESLint
 
-ESLint is a static code analysis tool used to detect problems in the code.
+Static code analysis that detects syntax errors, potential bugs, unused variables, bad practices, and project-specific rule violations. The backend uses a single ESLint pass.
 
-It helps identify:
-
-- Syntax errors
-- Potential bugs
-- Bad practices
-- Unused variables
-- Incorrect or inconsistent patterns
-- Violations of project-specific rules
-
-The backend uses a single ESLint pass
 ## Formatter Usage
 
 All commands must be run from inside the `backend/` folder:
