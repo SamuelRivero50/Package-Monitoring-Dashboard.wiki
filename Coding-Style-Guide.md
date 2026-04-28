@@ -6,9 +6,9 @@
 
 The project uses two main tools to enforce code quality and consistency:
 
-### Formatter
+### Prettier
 
-The formatter is responsible for automatically structuring the code. It ensures a consistent style across the entire project without manual effort.
+Prettier is responsible for automatically structuring the code. It ensures a consistent style across the entire project without manual effort.
 
 It handles:
 
