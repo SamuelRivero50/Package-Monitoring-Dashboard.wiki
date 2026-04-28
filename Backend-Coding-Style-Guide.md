@@ -1,5 +1,3 @@
-# Backend Coding Style Guide
-
 ## Tools
 
 The backend uses two tools to enforce code quality and consistency:
