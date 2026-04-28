@@ -1,5 +1,3 @@
-# Backend Programming Rules
-
 ## General Rules
 
 ### Case and Naming
