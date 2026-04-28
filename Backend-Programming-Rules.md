@@ -1,5 +1,3 @@
-## General Rules
-
 ### Case and Naming
 
 - Folders in the `src/` path use plural names and group files by domain (`users/`, `warehouses/`, `packages/`, `package-logs/`, `auth/`).
