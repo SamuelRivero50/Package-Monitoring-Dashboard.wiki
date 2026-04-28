@@ -1,6 +1,6 @@
 The backend uses two tools to enforce code quality and consistency:
 
-### Formatter
+### Prettier 
 
 Automatically structures the code (indentation, quote style, semicolons, line length, spacing) so the team avoids manual style decisions and formatting conflicts.
 
